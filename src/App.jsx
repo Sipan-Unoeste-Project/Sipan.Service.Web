@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { PessoasProvider } from './context/PessoasContext';
 import { NavSearchProvider } from './context/NavSearchContext';
@@ -31,6 +32,7 @@ import ApacFinanceiroPage from './modules/apac/pages/ApacFinanceiroPage';
 import ApacDespesasPage from './modules/apac/pages/ApacDespesasPage';
 import ApacSaudePage from './modules/apac/pages/ApacSaudePage';
 import ApacBalancetePage from './modules/apac/pages/ApacBalancetePage';
+import ApacRelatorioDoacoesPage from './modules/apac/pages/ApacRelatorioDoacoesPage';
 import PaginaParceiros from './modules/parceiros/PaginaParceiros';
 import AdocoesPage from './modules/sipan/pages/AdocoesPage';
 import NovaSolicitacaoPage from './modules/sipan/pages/NovaSolicitacaoPage';
@@ -105,6 +107,7 @@ function AppContent() {
         <Route path="/apac/saude" element={<ApacSaudePage />} />
         <Route path="/apac/balancete" element={<ApacBalancetePage />} />
         <Route path="/apac/parceiros" element={<PaginaParceiros />} />
+        <Route path="/apac/relatorios" element={<ApacRelatorioDoacoesPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

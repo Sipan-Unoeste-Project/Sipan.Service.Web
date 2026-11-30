@@ -1185,8 +1185,7 @@ input.invalid, select.invalid, textarea.invalid { border-color: var(--color-dang
 .sipan-select.is-invalid + .invalid-feedback {
   display: block;
 }
-
-/* Calend�rio BR (DateInputBr) � n�meros verdes do SIPAN */
+/* Calendário BR (DateInputBr) — números verdes do SIPAN */
 .date-input-br {
   position: relative;
 }
@@ -1297,4 +1296,70 @@ input.invalid, select.invalid, textarea.invalid { border-color: var(--color-dang
   background: #16744a !important;
   border-color: #16744a !important;
   color: #fff !important;
+}
+
+/* ===== Impressão / PDF (relatórios) ===== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .app-shell .navbar,
+  .menu-panel,
+  .app-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .page-body {
+    display: block;
+  }
+
+  .app-main {
+    background: #fff !important;
+    margin: 0 !important;
+  }
+
+  .app-main .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+
+  /* A folha A4 é mais estreita que o breakpoint "md": mantém 3 colunas lado a lado. */
+  .relatorio-doacoes .col-md-4 {
+    flex: 0 0 auto;
+    width: 33.33333%;
+  }
+
+  .relatorio-tabela thead {
+    display: table-header-group;
+  }
+
+  .relatorio-tabela tr {
+    break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

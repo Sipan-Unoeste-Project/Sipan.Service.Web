@@ -6,6 +6,7 @@ import * as doacoesApi from '../../../api/doacoesApi';
 import FormSelect from '../../../components/FormSelect';
 import PageShell from '../../../components/PageShell';
 import FeedbackAlert from '../../../components/FeedbackAlert';
+import HelpPanel from '../../../components/HelpPanel';
 import { useTimedMessage } from '../../../hooks/useTimedMessage';
 import { parseValor, formatBRL } from '../storage/apacStorage';
 
@@ -104,6 +105,51 @@ export default function ApacDoacoesPage() {
       title="Doações"
       subtitle="Registre doações em dinheiro (PIX) ou produtos para o abrigo"
     >
+      <HelpPanel title="Doações">
+        <p className="mb-2">
+          Aqui você registra doações para o abrigo, em dinheiro ou em produtos.
+        </p>
+        <p className="fw-semibold mb-1">Doação em dinheiro (aba Dinheiro / PIX)</p>
+        <ol className="mb-3">
+          <li>
+            Preencha <strong>Nome</strong>, e se quiser <strong>Telefone</strong> e <strong>E-mail</strong>.
+          </li>
+          <li>
+            Informe o <strong>Valor (R$)</strong>, que deve ser maior que zero, e a forma de{' '}
+            <strong>Pagamento</strong> (PIX, Transferência ou Dinheiro).
+          </li>
+          <li>
+            Para não se identificar, marque <strong>Doação anônima</strong>: os campos de contato ficam desativados.
+          </li>
+          <li>
+            Clique em <strong>Registrar doação</strong>. Para concluir o pagamento por PIX, use a{' '}
+            <strong>Chave PIX</strong> mostrada na tela.
+          </li>
+        </ol>
+        <p className="fw-semibold mb-1">Doação de produtos (aba Produtos / Itens)</p>
+        <ol className="mb-3">
+          <li>
+            Preencha <strong>Nome</strong> e, se quiser, <strong>Telefone</strong>.
+          </li>
+          <li>
+            Escolha o <strong>produto</strong>, a <strong>quantidade</strong> e a <strong>unidade</strong>{' '}
+            (Unidade(s), Kg ou Pacote(s)).
+          </li>
+          <li>
+            Para doar mais de um tipo de item, clique em <strong>+ Adicionar item</strong>. Para remover um item,
+            clique no <strong>×</strong> ao lado dele.
+          </li>
+          <li>
+            Clique em <strong>Registrar doação de produtos</strong>. A equipe entrará em contato.
+          </li>
+        </ol>
+        <p className="mb-0 text-muted">
+          {modoPublico
+            ? 'Depois de registrar, aparecerá uma mensagem de confirmação no topo da tela.'
+            : 'As 10 últimas doações registradas aparecem no final da tela. Para ver totais e filtros, use o Relatório de doações.'}
+        </p>
+      </HelpPanel>
+
       <FeedbackAlert message={msg} />
       <FeedbackAlert message={erro} variant="danger" />
 

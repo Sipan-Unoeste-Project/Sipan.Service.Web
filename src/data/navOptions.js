@@ -1,3 +1,4 @@
+
 /** Opções de navegação pesquisáveis (menu + início). */
 export const NAV_OPTIONS = [
   {
@@ -128,18 +129,69 @@ export const NAV_OPTIONS = [
     menu: 'admin',
     recurso: 'parceiros',
   },
-  { to: '/', label: 'Quem somos', desc: 'Sobre a instituição', group: 'Público', menu: 'public' },
-  { to: '/publico/animais', label: 'Animais', desc: 'Animais para adoção', group: 'Público', menu: 'public' },
-  { to: '/publico/adocao', label: 'Quero Adotar', desc: 'Solicitar adoção de um animal', group: 'Público', menu: 'public' },
-  { to: '/publico/termo', label: 'Assinar Termo', desc: 'Assinar o termo de responsabilidade da adoção', group: 'Público', menu: 'public' },
-  { to: '/publico/doacoes', label: 'Doações', desc: 'Como doar', group: 'Público', menu: 'public' },
-  { to: '/publico/campanhas', label: 'Campanhas', desc: 'Campanhas públicas', group: 'Público', menu: 'public' },
-  { to: '/publico/contato', label: 'Contato', desc: 'Fale conosco', group: 'Público', menu: 'public' },
+  {
+    to: '/apac/relatorios',
+    label: 'Relatório de doações',
+    desc: 'Total arrecadado por período',
+    group: 'APAC',
+    menu: 'admin',
+    recurso: 'relatorios',
+  },
+  {
+    to: '/',
+    label: 'Quem somos',
+    desc: 'Sobre a instituição',
+    group: 'Público',
+    menu: 'public',
+  },
+  {
+    to: '/publico/animais',
+    label: 'Animais',
+    desc: 'Animais para adoção',
+    group: 'Público',
+    menu: 'public',
+  },
+  {
+    to: '/publico/adocao',
+    label: 'Quero Adotar',
+    desc: 'Solicitar adoção de um animal',
+    group: 'Público',
+    menu: 'public',
+  },
+  {
+    to: '/publico/termo',
+    label: 'Assinar Termo',
+    desc: 'Assinar o termo de responsabilidade da adoção',
+    group: 'Público',
+    menu: 'public',
+  },
+  {
+    to: '/publico/doacoes',
+    label: 'Doações',
+    desc: 'Como doar',
+    group: 'Público',
+    menu: 'public',
+  },
+  {
+    to: '/publico/campanhas',
+    label: 'Campanhas',
+    desc: 'Campanhas públicas',
+    group: 'Público',
+    menu: 'public',
+  },
+  {
+    to: '/publico/contato',
+    label: 'Contato',
+    desc: 'Fale conosco',
+    group: 'Público',
+    menu: 'public',
+  },
 ];
 
 export function filterNavOptions(termo) {
   const q = termo.trim().toLowerCase();
   if (!q) return NAV_OPTIONS;
+
   return NAV_OPTIONS.filter((opt) => {
     const texto = `${opt.label} ${opt.desc ?? ''} ${opt.group}`.toLowerCase();
     return texto.includes(q);
@@ -147,8 +199,11 @@ export function filterNavOptions(termo) {
 }
 
 export function homeSectionsFromOptions(options) {
-  const cadastros = options.filter((o) => o.group === 'Cadastros' && o.to !== '/inicio');
+  const cadastros = options.filter(
+    (o) => o.group === 'Cadastros' && o.to !== '/inicio'
+  );
   const apac = options.filter((o) => o.group === 'APAC');
+
   return { cadastros, apac };
 }
 

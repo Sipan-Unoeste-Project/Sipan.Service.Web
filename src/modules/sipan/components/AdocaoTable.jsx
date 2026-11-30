@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ConfirmModal from '../../../components/ConfirmModal';
@@ -31,13 +32,12 @@ function TermoBadge({ s }) {
   return <span className="text-muted">—</span>;
 }
 
-
 export default function AdocaoTable({ solicitacoes, onDelete, onDecidir }) {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('todos');
   const [confirmId, setConfirmId] = useState(null);
-  const [decisao, setDecisao] = useState(null); // { id, status: 'Aprovada' | 'Recusada' }
+  const [decisao, setDecisao] = useState(null);
 
   const filtered = solicitacoes
     .filter((s) => {
@@ -50,14 +50,23 @@ export default function AdocaoTable({ solicitacoes, onDelete, onDecidir }) {
         (s.animalNome || '').toLowerCase().includes(q);
       return matchStatus && matchSearch;
     })
-    .sort((a, b) => a.nomeAdotante.localeCompare(b.nomeAdotante, 'pt-BR', { sensitivity: 'base' }));
+    .sort((a, b) =>
+      a.nomeAdotante.localeCompare(b.nomeAdotante, 'pt-BR', {
+        sensitivity: 'base',
+      })
+    );
 
   const aguardandoTermo = solicitacoes.filter(
     (s) => s.status === 'Aprovada' && !s.termoAssinado
   ).length;
 
-  const confirmTarget = confirmId ? solicitacoes.find((s) => s.id === confirmId) : null;
-  const decisaoTarget = decisao ? solicitacoes.find((s) => s.id === decisao.id) : null;
+  const confirmTarget = confirmId
+    ? solicitacoes.find((s) => s.id === confirmId)
+    : null;
+
+  const decisaoTarget = decisao
+    ? solicitacoes.find((s) => s.id === decisao.id)
+    : null;
 
   return (
     <>
@@ -104,87 +113,94 @@ export default function AdocaoTable({ solicitacoes, onDelete, onDecidir }) {
         </div>
       ) : (
         <table className="table table-hover align-middle mb-0">
-            <thead className="table-light">
-              <tr>
-                <th>Adotante</th>
-                <th>CPF</th>
-                <th>Animal</th>
-                <th>Data</th>
-                <th>Status</th>
-                <th>Termo</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((s) => (
-                <tr
-                  key={s.id}
-                  onClick={() => navigate(`/adocoes/${s.id}`)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <td className="fw-medium">{s.nomeAdotante}</td>
-                  <td className="text-muted">{s.cpf}</td>
-                  <td className="text-muted">{formatAnimal(s)}</td>
-                  <td className="text-muted small">{formatData(s.dataSolicitacao)}</td>
-                  <td className="text-muted">{s.status}</td>
-                  <td>
-                    <TermoBadge s={s} />
-                  </td>
-                  <td onClick={(e) => e.stopPropagation()}>
-                    {s.status === 'Pendente' && (
+          <thead className="table-light">
+            <tr>
+              <th>Adotante</th>
+              <th>CPF</th>
+              <th>Animal</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th>Termo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((s) => (
+              <tr
+                key={s.id}
+                onClick={() => navigate(`/adocoes/${s.id}`)}
+                style={{ cursor: 'pointer' }}
+              >
+                <td className="fw-medium">{s.nomeAdotante}</td>
+                <td className="text-muted">{s.cpf}</td>
+                <td className="text-muted">{formatAnimal(s)}</td>
+                <td className="text-muted small">{formatData(s.dataSolicitacao)}</td>
+                <td className="text-muted">{s.status}</td>
+                <td>
+                  <TermoBadge s={s} />
+                </td>
+                <td onClick={(e) => e.stopPropagation()}>
+                  {s.status === 'Pendente' && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-primary me-1"
+                      title="Colocar em análise"
+                      onClick={() => onDecidir(s, 'Em análise')}
+                    >
+                      Em análise
+                    </button>
+                  )}
+
+                  {STATUS_DECIDIVEIS.includes(s.status) && (
+                    <>
                       <button
                         type="button"
-                        className="btn btn-sm btn-outline-primary me-1"
-                        title="Colocar em análise"
-                        onClick={() => onDecidir(s, 'Em análise')}
-                      >
-                        Em análise
-                      </button>
-                    )}
-                    {STATUS_DECIDIVEIS.includes(s.status) && (
-                      <>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-success me-1"
-                          title="Aprovar solicitação"
-                          onClick={() => setDecisao({ id: s.id, status: 'Aprovada' })}
-                        >
-                          Aprovar
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-danger me-1"
-                          title="Recusar solicitação"
-                          onClick={() => setDecisao({ id: s.id, status: 'Recusada' })}
-                        >
-                          Recusar
-                        </button>
-                      </>
-                    )}
-                    {s.status === 'Aprovada' && (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-outline-success me-1"
-                        title={
-                          s.termoAssinado
-                            ? 'Marcar como concluída'
-                            : 'Disponível após o adotante assinar o termo'
+                        className="btn btn-sm btn-success me-1"
+                        title="Aprovar solicitação"
+                        onClick={() =>
+                          setDecisao({ id: s.id, status: 'Aprovada' })
                         }
-                        disabled={!s.termoAssinado}
-                        onClick={() => onDecidir(s, 'Concluída')}
                       >
-                        Concluir
+                        Aprovar
                       </button>
-                    )}
-                    <ActionIconButtons
-                      onEdit={() => navigate(`/adocoes/${s.id}/editar`)}
-                      onDelete={() => setConfirmId(s.id)}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline-danger me-1"
+                        title="Recusar solicitação"
+                        onClick={() =>
+                          setDecisao({ id: s.id, status: 'Recusada' })
+                        }
+                      >
+                        Recusar
+                      </button>
+                    </>
+                  )}
+
+                  {s.status === 'Aprovada' && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-success me-1"
+                      title={
+                        s.termoAssinado
+                          ? 'Marcar como concluída'
+                          : 'Disponível após o adotante assinar o termo'
+                      }
+                      disabled={!s.termoAssinado}
+                      onClick={() => onDecidir(s, 'Concluída')}
+                    >
+                      Concluir
+                    </button>
+                  )}
+
+                  <ActionIconButtons
+                    onEdit={() => navigate(`/adocoes/${s.id}/editar`)}
+                    onDelete={() => setConfirmId(s.id)}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
 
       <ConfirmModal
@@ -199,9 +215,17 @@ export default function AdocaoTable({ solicitacoes, onDelete, onDecidir }) {
 
       <ConfirmModal
         show={!!decisao}
-        title={decisao?.status === 'Aprovada' ? 'Aprovar solicitação' : 'Recusar solicitação'}
-        confirmLabel={decisao?.status === 'Aprovada' ? 'Aprovar' : 'Recusar'}
-        confirmVariant={decisao?.status === 'Aprovada' ? 'success' : 'danger'}
+        title={
+          decisao?.status === 'Aprovada'
+            ? 'Aprovar solicitação'
+            : 'Recusar solicitação'
+        }
+        confirmLabel={
+          decisao?.status === 'Aprovada' ? 'Aprovar' : 'Recusar'
+        }
+        confirmVariant={
+          decisao?.status === 'Aprovada' ? 'success' : 'danger'
+        }
         message={
           decisao?.status === 'Aprovada' ? (
             <>

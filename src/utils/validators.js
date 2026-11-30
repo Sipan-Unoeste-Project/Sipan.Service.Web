@@ -1,3 +1,4 @@
+
 export function validateCPF(cpf) {
   const digits = cpf.replace(/\D/g, '');
   if (digits.length !== 11) return false;
@@ -5,15 +6,17 @@ export function validateCPF(cpf) {
   return true;
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function validateEmail(email) {
   if (typeof email !== 'string' || !email.trim()) return false;
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  return EMAIL_REGEX.test(email.trim());
 }
 
 /**
- * @param {object} data 
+ * @param {object} data
  * @param {string[]} existingCPFs
- * @returns {object} 
+ * @returns {object}
  */
 export function validateForm(data, existingCPFs = []) {
   const errors = {};
@@ -42,7 +45,7 @@ export function validateForm(data, existingCPFs = []) {
     errors.telefone = 'Telefone inválido (mínimo 10 dígitos).';
   }
 
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+  if (data.email && !validateEmail(data.email)) {
     errors.email = 'E-mail inválido.';
   }
 

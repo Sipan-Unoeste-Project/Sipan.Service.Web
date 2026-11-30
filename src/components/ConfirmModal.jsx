@@ -1,3 +1,4 @@
+
 export default function ConfirmModal({
   show,
   title = 'Confirmar exclusão',
@@ -62,13 +63,23 @@ export default function ConfirmModal({
                 aria-label="Fechar"
               />
             </div>
+
             <div className="modal-body">
               {typeof body === 'string' ? <p className="mb-0">{body}</p> : body}
             </div>
-            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <button type="button" className="btn btn-outline-secondary" onClick={onCancel}>
+
+            <div
+              className="modal-footer"
+              style={{ display: 'flex', justifyContent: 'space-between' }}
+            >
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={onCancel}
+              >
                 Cancelar
               </button>
+
               <button
                 type="button"
                 className={`btn btn-${confirmVariant}`}
