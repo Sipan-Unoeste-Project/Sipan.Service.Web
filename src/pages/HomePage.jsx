@@ -38,7 +38,7 @@ export default function HomePage() {
           Nenhuma opção corresponde à busca. Clique no ✕ para voltar ao início.
         </div>
       ) : (
-        <>
+        <div id="tour-interno-atalhos">
           {cadastros.length > 0 && (
             <section className="mb-5">
               <h2 className="h5 text-muted text-uppercase mb-3">Cadastros</h2>
@@ -70,7 +70,7 @@ export default function HomePage() {
               </div>
             </section>
           )}
-        </>
+        </div>
       )}
     </div>
   );

@@ -19,10 +19,14 @@ export function updateCampanha(id, body) {
   });
 }
 
-export function registrarDoacaoCampanha(id, valor) {
+export function registrarDoacaoCampanha(id, { valor, doador, data }) {
   return apiRequest(`/api/campanhas/${id}/doacao`, {
     method: 'PATCH',
-    body: JSON.stringify({ valor }),
+    body: JSON.stringify({
+      valor,
+      doador,
+      data_lancamento: toIsoDate(data),
+    }),
   });
 }
 

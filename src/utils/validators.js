@@ -5,6 +5,11 @@ export function validateCPF(cpf) {
   return true;
 }
 
+export function validateEmail(email) {
+  if (typeof email !== 'string' || !email.trim()) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
 /**
  * @param {object} data 
  * @param {string[]} existingCPFs

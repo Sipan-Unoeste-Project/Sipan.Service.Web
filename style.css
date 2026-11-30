@@ -1268,3 +1268,33 @@ input.invalid, select.invalid, textarea.invalid { border-color: var(--color-dang
 .date-input-br-empty {
   aspect-ratio: 1;
 }
+
+/* TourGuide.js — tema SIPAN */
+.tg-dialog.sipan-tour {
+  border-radius: 12px;
+  border: 1px solid rgba(22, 116, 74, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  max-width: min(360px, calc(100vw - 24px)) !important;
+  box-sizing: border-box;
+}
+
+/* Evita o diálogo sair da tela em alvos largos (menu/cards). */
+.tg-dialog {
+  max-width: min(360px, calc(100vw - 24px)) !important;
+}
+
+.tg-dialog.sipan-tour .tg-dialog-header {
+  color: #16744a;
+}
+
+.tg-dialog.sipan-tour .tg-dialog-footer button,
+.tg-dialog.sipan-tour button.tg-dialog-btn {
+  border-radius: 8px;
+}
+
+.tg-dialog.sipan-tour .tg-dialog-footer button:last-child,
+.tg-dialog.sipan-tour button.tg-dialog-btn-primary {
+  background: #16744a !important;
+  border-color: #16744a !important;
+  color: #fff !important;
+}

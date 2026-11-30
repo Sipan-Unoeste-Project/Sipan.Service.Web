@@ -3,6 +3,8 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNavSearch } from '../context/NavSearchContext';
 import { normalizarPermissao } from '../utils/permissoes';
+import { dispararTour } from '../tour/TourBoot';
+import { TOUR_INTERNO } from '../tour/sipanTour';
 
 export default function AppNavbar() {
   const navigate = useNavigate();
@@ -42,7 +44,11 @@ export default function AppNavbar() {
   return (
     <nav className="navbar navbar-light shadow-sm" style={{ backgroundColor: '#16744a' }}>
       <div className="container d-flex align-items-center justify-content-between px-3">
-        <NavLink className="navbar-brand fw-bold fs-5 d-flex align-items-center gap-2 text-white" to="/inicio">
+        <NavLink
+          id="tour-interno-logo"
+          className="navbar-brand fw-bold fs-5 d-flex align-items-center gap-2 text-white"
+          to="/inicio"
+        >
           <img
             src="/logo-apac.png"
             alt="Logo APAC"
@@ -52,6 +58,7 @@ export default function AppNavbar() {
         </NavLink>
 
         <div
+          id="tour-interno-busca"
           ref={buscaRef}
           className="flex-fill mx-3 position-relative"
           style={{ maxWidth: 520 }}
@@ -115,11 +122,19 @@ export default function AppNavbar() {
           )}
         </div>
 
-        <div className="d-flex align-items-center gap-2">
+        <div id="tour-interno-conta" className="d-flex align-items-center gap-2">
           <span className="text-white small d-none d-md-inline">
             {usuario?.nome}
             {usuario?.permissao ? ` · ${normalizarPermissao(usuario.permissao)}` : ''}
           </span>
+          <button
+            type="button"
+            className="btn btn-outline-light btn-sm"
+            title="Iniciar tour guiado"
+            onClick={() => dispararTour({ group: TOUR_INTERNO, force: true })}
+          >
+            Tour
+          </button>
           <button
             type="button"
             className="btn btn-outline-light btn-sm"

@@ -11,7 +11,7 @@ export default function Menu() {
   const { opcoesFiltradas, buscaAtiva } = useNavSearch();
 
   return (
-    <aside className="menu-panel">
+    <aside id="tour-interno-menu" className="menu-panel">
       <nav className="menu-nav">
         {MENU_SECTIONS.map((section) => {
           const items = menuOptionsFromFilter(opcoesFiltradas, section.menu);

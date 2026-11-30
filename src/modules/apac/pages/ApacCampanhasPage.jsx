@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ApiError } from '../../../api/client';
+import { useAuth } from '../../../context/AuthContext';
 import { usePermissao } from '../../../hooks/usePermissao';
 import * as campanhasApi from '../../../api/campanhasApi';
 import { getDataAtualIso, toIsoDate } from '../../../utils/dates';
@@ -62,6 +63,7 @@ function labelDiasRestantes(dias) {
 
 export default function ApacCampanhasPage() {
   const location = useLocation();
+  const { usuario } = useAuth();
   const { autenticado, podeRecurso } = usePermissao();
   const modoPublico =
     location.pathname.startsWith('/publico') ||
@@ -70,7 +72,7 @@ export default function ApacCampanhasPage() {
   const [dados, setDados] = useState({ ativas: [], encerradas: [] });
   const [loading, setLoading] = useState(true);
   const [filtro, setFiltro] = useState({ nome: '', data: '' });
-  const [filtroStatus, setFiltroStatus] = useState('todas');
+  const [filtroStatus, setFiltroStatus] = useState('ativas');
   const [mostrarForm, setMostrarForm] = useState(false);
   const [editando, setEditando] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -113,7 +115,7 @@ export default function ApacCampanhasPage() {
   );
 
   const filtroAtivo = Boolean(
-    filtro.nome.trim() || filtro.data || filtroStatus !== 'todas'
+    filtro.nome.trim() || filtro.data || filtroStatus !== 'ativas'
   );
 
   const chipsFiltro = useMemo(() => {
@@ -162,7 +164,7 @@ export default function ApacCampanhasPage() {
 
   function limparFiltros() {
     setFiltro({ nome: '', data: '' });
-    setFiltroStatus('todas');
+    setFiltroStatus('ativas');
   }
 
   function abrirForm(campanha = null) {
@@ -290,18 +292,26 @@ export default function ApacCampanhasPage() {
     }
   }
 
-  async function confirmarDoacao(valorDigitado) {
+  async function confirmarDoacao({ valor: valorDigitado, doador, data }) {
     if (!doarCampanha || salvandoDoacao) return;
     const v = parseValor(valorDigitado);
     if (v <= 0) {
       setErro('Informe um valor positivo.');
       return;
     }
+    if (!doador?.trim()) {
+      setErro('Informe o nome do doador.');
+      return;
+    }
     setSalvandoDoacao(true);
     try {
-      await campanhasApi.registrarDoacaoCampanha(doarCampanha.id, v);
+      await campanhasApi.registrarDoacaoCampanha(doarCampanha.id, {
+        valor: v,
+        doador: doador.trim(),
+        data,
+      });
       setDoarCampanha(null);
-      setMsg(`Doação de ${formatBRL(v)} registrada.`);
+      setMsg(`Doação de ${formatBRL(v)} registrada e lançada no Financeiro.`);
       await carregar();
     } catch (err) {
       setErro(err instanceof ApiError ? err.message : 'Erro ao registrar doação.');
@@ -536,11 +546,17 @@ export default function ApacCampanhasPage() {
               <div className="col-12 text-muted text-center py-4">Carregando...</div>
             ) : listaFiltrada.length === 0 ? (
               <div className="col-12 text-center py-5 text-muted">
-                <p className="mb-1 fw-semibold">Nenhuma campanha encontrada.</p>
+                <p className="mb-1 fw-semibold">
+                  {filtroStatus === 'ativas' && !filtro.nome.trim() && !filtro.data
+                    ? 'Não possui nenhuma campanha ativa no momento'
+                    : 'Nenhuma campanha encontrada.'}
+                </p>
                 <small className="d-block mb-3">
-                  {filtroAtivo
-                    ? 'Nenhum resultado para os filtros atuais.'
-                    : 'Ainda não há campanhas cadastradas.'}
+                  {filtroStatus === 'ativas' && !filtro.nome.trim() && !filtro.data
+                    ? 'Quando houver campanhas ativas ou planejadas, elas aparecerão aqui.'
+                    : filtroAtivo
+                      ? 'Nenhum resultado para os filtros atuais.'
+                      : 'Ainda não há campanhas cadastradas.'}
                 </small>
                 {filtroAtivo ? (
                   <button type="button" className="btn btn-sm btn-outline-success" onClick={limparFiltros}>
@@ -651,6 +667,7 @@ export default function ApacCampanhasPage() {
       <DoacaoValorModal
         show={!!doarCampanha}
         campanhaNome={doarCampanha?.nome}
+        doadorPadrao={usuario?.nome || ''}
         onConfirm={confirmarDoacao}
         onCancel={() => {
           if (!salvandoDoacao) setDoarCampanha(null);

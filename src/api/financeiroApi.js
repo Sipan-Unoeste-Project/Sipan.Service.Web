@@ -13,7 +13,6 @@ export function createEntrada(form) {
       valor: form.valor,
       data_lancamento: toIsoDate(form.data),
       responsavel: form.responsavel,
-      campanha_id: form.campanhaId || null,
       observacoes: form.observacoes,
       comprovante: form.comprovante,
     }),

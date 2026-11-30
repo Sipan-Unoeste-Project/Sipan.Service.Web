@@ -39,6 +39,7 @@ export function mapDespesasUi(data) {
       categoria: d.categoria,
       valor: d.valor,
       data: formatDateBr(d.data_despesa),
+      dataIso: toIsoDate(d.data_despesa),
       fornecedor: d.fornecedor,
       animal: d.animal,
       pagamento: d.forma_pagamento,

@@ -37,6 +37,7 @@ import NovaSolicitacaoPage from './modules/sipan/pages/NovaSolicitacaoPage';
 import DetalheSolicitacaoPage from './modules/sipan/pages/DetalheSolicitacaoPage';
 import EditarSolicitacaoPage from './modules/sipan/pages/EditarSolicitacaoPage';
 import AssinarTermoPage from './modules/sipan/pages/AssinarTermoPage';
+import TourBoot from './tour/TourBoot';
 
 function isPublicPath(pathname) {
   return (
@@ -112,10 +113,14 @@ function AppContent() {
 
   return (
     <div className="app-shell">
+      <TourBoot />
       {publicLayout ? <Navbar /> : <AppNavbar />}
 
       {publicLayout ? (
-        <main className="app-main">{routes}</main>
+        <>
+          <main className="app-main">{routes}</main>
+          <Footer />
+        </>
       ) : (
         <>
           <div className="page-body">
